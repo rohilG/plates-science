@@ -1,0 +1,309 @@
+{
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-23",
+  "reference_weight": {
+    "ideal_bmi": 22.0,
+    "obesity_adjustment_trigger_multiplier": 1.25,
+    "excess_weight_factor": 0.25,
+    "ffm_to_ref_bw_divisor_when_high_bf": 0.80,
+    "high_bf_threshold": 0.30
+  },
+  "energy": {
+    "bmr_cold_start": {
+      "with_bf_active": "500 + 22.0 * ffm_kg (Cunningham 1980)",
+      "with_bf_sedentary_light": "370 + 21.6 * ffm_kg (Cunningham 1991 / Katch-McArdle)",
+      "without_bf": "10 * bw_kg + 6.25 * height_cm - 5 * age + sex_offset (Mifflin-St Jeor 1990)",
+      "pontzer_ffm_age_inflection": 63,
+      "pontzer_ffm_decline_per_year": 0.007,
+      "pontzer_ffm_min_multiplier": 0.85
+    },
+    "safety_floors": {
+      "male_min_kcal": 1500,
+      "female_or_unspecified_min_kcal": 1200,
+      "bmr_min_multiplier": 0.85,
+      "reds_ea_kcal_per_kg_ffm": 30.0,
+      "reds_applies_to_lean_or_athletic_only": true,
+      "lean_bf_cap_male": 0.22,
+      "lean_bf_cap_female": 0.30,
+      "lean_bmi_cap_without_bf": 27.0
+    }
+  },
+  "macros": {
+    "protein_g_per_kg": {
+      "ckd_advisory_ref_bw": [0.8, 1.0],
+      "pregnancy_early_ref_bw": [1.2, 1.5],
+      "pregnancy_late_ref_bw": [1.5, 1.8],
+      "lactation_ref_bw": [1.6, 1.7],
+      "general_min_ref_bw": 1.0,
+      "age_60_plus_min_ref_bw": 1.2,
+      "standard_lifter_ref_bw": [1.6, 1.8],
+      "athletic_ffm": 2.4,
+      "lean_cut_ffm_max": 2.6,
+      "vegan_diaas_multiplier_when_base_under_1_6": 1.10,
+      "upper_ffm_ceiling": 3.1
+    },
+    "fat": {
+      "hormonal_floor_g_per_kg_ref_bw": 0.6,
+      "hormonal_floor_g_per_kg_ffm": 0.7,
+      "sat_fat_target_kcal_share": 0.10,
+      "sat_fat_sunday_too_high_kcal_share": 0.12
+    },
+    "fiber": {
+      "g_per_1000_kcal": 14.0,
+      "min_g": 25.0,
+      "pregnant_min_g": 28.0,
+      "max_g": 45.0
+    },
+    "added_sugars": {
+      "ideal_max_g": 25.0,
+      "who_max_kcal_share": 0.10,
+      "sunday_too_high_g": 40.0,
+      "sunday_too_high_kcal_share": 0.10,
+      "exclude_intra_workout_over_minutes": 60,
+      "ceiling_only": true
+    }
+  },
+  "sunday_recap_gates": {
+    "min_complete_days_of_7": 5,
+    "complete_day_min_kcal": 1000,
+    "complete_day_min_bmr_fraction": 0.70,
+    "min_nutrient_coverage_fraction": 0.75,
+    "min_dual_na_k_coverage_fraction": 0.70,
+    "rolling_14_day_nutrients": ["vitamin_d", "vitamin_a", "vitamin_b12"],
+    "max_suggestions_per_sunday": 3,
+    "max_worth_adding": 1,
+    "max_worth_easing_back": 1,
+    "whole_food_never_too_high": [
+      "magnesium_food",
+      "folate_food",
+      "vitamin_b12",
+      "beta_carotene",
+      "fiber",
+      "potassium_food_non_ckd",
+      "vitamin_c_food",
+      "vitamin_e_food",
+      "vitamin_b6_food",
+      "vitamin_k_food",
+      "omega3_whole_fish",
+      "intrinsic_fruit_dairy_sugar"
+    ]
+  },
+  "micronutrients": {
+    "vitamin_d": {
+      "unit": "mcg",
+      "fdc_ids": [1114],
+      "ear": 10.0,
+      "target_19_70": 15.0,
+      "target_71_plus": 20.0,
+      "soft_lab_caution": 50.0,
+      "ul": 100.0,
+      "sunday_too_low": 10.0,
+      "sunday_too_low_moderate_sun": 7.5,
+      "suppress_too_low_high_sun": true
+    },
+    "magnesium": {
+      "unit": "mg",
+      "fdc_ids": [1090],
+      "ear_male_19_30": 330.0,
+      "ear_male_31_plus": 350.0,
+      "ear_female_19_30": 255.0,
+      "ear_female_31_plus": 265.0,
+      "target_male_19_30": 400.0,
+      "target_male_31_plus": 420.0,
+      "target_female_19_30": 310.0,
+      "target_female_31_plus": 320.0,
+      "endurance_multiplier": 1.10,
+      "supplement_ul_only": 350.0
+    },
+    "iron": {
+      "unit": "mg",
+      "fdc_ids": [1089],
+      "ear_male_or_postmeno": 6.0,
+      "ear_female_19_50": 8.1,
+      "sunday_too_low_female_19_50": 11.0,
+      "ear_pregnant": 22.0,
+      "target_male_or_postmeno": 8.0,
+      "target_female_light_flow": 11.0,
+      "target_female_typical_flow": 18.0,
+      "target_pregnant": 27.0,
+      "target_lactating": 9.0,
+      "plant_based_multiplier": 1.8,
+      "ul": 45.0
+    },
+    "potassium": {
+      "unit": "mg",
+      "fdc_ids": [1092],
+      "ai_male": 3400.0,
+      "ai_female": 2600.0,
+      "ai_pregnant": 2900.0,
+      "ai_lactating": 2800.0,
+      "sunday_too_low_ai_fraction": 0.65,
+      "suppress_if_ckd": true,
+      "food_ul": null
+    },
+    "sodium": {
+      "unit": "mg",
+      "fdc_ids": [1093],
+      "cdrr_ceiling": 2300.0,
+      "sunday_too_high_default": 2500.0,
+      "sunday_too_high_htn_ckd_preg": 2300.0,
+      "sunday_too_high_endurance_normotensive": 3400.0,
+      "na_k_molar_factor": 1.70,
+      "na_k_optimal_molar_max": 1.2,
+      "na_k_sunday_too_high_molar": 2.2
+    },
+    "calcium": {
+      "unit": "mg",
+      "fdc_ids": [1087],
+      "ear_19_50": 800.0,
+      "ear_f51_m71": 1000.0,
+      "target_19_50": 1000.0,
+      "target_f51_m71": 1200.0,
+      "ul_19_50": 2500.0,
+      "ul_51_plus": 2000.0
+    },
+    "vitamin_b12": {
+      "unit": "mcg",
+      "fdc_ids": [1178],
+      "ear": 2.0,
+      "ear_pregnant": 2.2,
+      "target": 2.4,
+      "target_pregnant": 2.6,
+      "target_lactating": 2.8,
+      "ul": null
+    },
+    "folate": {
+      "unit": "mcg_dfe",
+      "fdc_ids": [1190],
+      "ear": 320.0,
+      "ear_pregnant": 520.0,
+      "target": 400.0,
+      "target_pregnant": 600.0,
+      "target_lactating": 500.0,
+      "synthetic_folic_acid_fdc_id": 1186,
+      "synthetic_folic_acid_ul": 1000.0
+    },
+    "vitamin_c": {
+      "unit": "mg",
+      "fdc_ids": [1162],
+      "ear_male": 75.0,
+      "ear_female": 60.0,
+      "ear_pregnant": 70.0,
+      "target_male": 90.0,
+      "target_female": 75.0,
+      "target_pregnant": 85.0,
+      "target_lactating": 120.0,
+      "smoker_adder": 35.0,
+      "ul": 2000.0
+    },
+    "zinc": {
+      "unit": "mg",
+      "fdc_ids": [1095],
+      "ear_male": 9.4,
+      "ear_female": 6.8,
+      "ear_pregnant": 9.5,
+      "target_male": 11.0,
+      "target_female": 8.0,
+      "target_pregnant": 11.0,
+      "target_lactating": 12.0,
+      "vegetarian_multiplier": 1.25,
+      "vegan_multiplier": 1.50,
+      "ul": 40.0
+    },
+    "vitamin_a": {
+      "unit": "mcg_rae",
+      "fdc_ids": [1106],
+      "ear_male": 625.0,
+      "ear_female": 500.0,
+      "ear_pregnant": 550.0,
+      "target_male": 900.0,
+      "target_female": 700.0,
+      "target_pregnant": 770.0,
+      "target_lactating": 1300.0,
+      "preformed_retinol_fdc_id": 1105,
+      "preformed_retinol_ul": 3000.0,
+      "preformed_retinol_pregnancy_caution": 2000.0
+    },
+    "omega3_epa_dha": {
+      "unit": "mg",
+      "fdc_ids": [1278, 1272],
+      "excluded_dpa_fdc_id": 1280,
+      "food_target_range": [250.0, 500.0],
+      "pregnancy_min_dha": 250.0,
+      "sunday_too_low_soft": 150.0,
+      "supplement_afib_caution": 1000.0,
+      "whole_fish_ul": null
+    },
+    "selenium": {
+      "unit": "mcg",
+      "fdc_ids": [1103],
+      "ear": 45.0,
+      "ear_pregnant": 49.0,
+      "target": 55.0,
+      "target_pregnant": 60.0,
+      "target_lactating": 70.0,
+      "ul_efsa_2023": 255.0
+    },
+    "copper": {
+      "unit": "mcg",
+      "fdc_ids": [1098],
+      "ear": 700.0,
+      "target": 900.0,
+      "target_pregnant": 1000.0,
+      "target_lactating": 1300.0,
+      "ul": 10000.0
+    },
+    "vitamin_b6": {
+      "unit": "mg",
+      "fdc_ids": [1175],
+      "ear_19_50": 1.1,
+      "ear_male_51_plus": 1.4,
+      "ear_female_51_plus": 1.3,
+      "target_19_50": 1.3,
+      "target_male_51_plus": 1.7,
+      "target_female_51_plus": 1.5,
+      "target_pregnant": 1.9,
+      "supplement_ul_efsa_2023": 12.0
+    },
+    "vitamin_e_secondary": {
+      "unit": "mg",
+      "fdc_ids": [1109],
+      "ear": 12.0,
+      "target": 15.0,
+      "supplement_caution_select": 180.0,
+      "supplement_ul_iom": 1000.0
+    },
+    "vitamin_k1_secondary": {
+      "unit": "mcg",
+      "fdc_ids": [1185],
+      "ai_male": 120.0,
+      "ai_female": 90.0,
+      "ul": null
+    }
+  },
+  "profile_checklist_only": [
+    {
+      "nutrient": "choline",
+      "fdc_id": 1180,
+      "reason": "Only 11.1% coverage in USDA Foundation Foods",
+      "ai_male": 550.0,
+      "ai_female": 425.0,
+      "ai_pregnant": 450.0,
+      "ai_lactating": 550.0,
+      "pregnancy_rct_note": "Caudill et al. 2018 FASEB J (930 vs 480 mg/d 3rd trimester)"
+    },
+    {
+      "nutrient": "iodine",
+      "fdc_id": 1100,
+      "reason": "Only 0.4% coverage in USDA FoodData Central",
+      "target_adult": 150.0,
+      "target_pregnant": 220.0,
+      "target_lactating": 290.0
+    },
+    {
+      "nutrient": "vitamin_k2",
+      "fdc_id": 1184,
+      "reason": "Only 4.9% coverage in USDA FoodData Central"
+    }
+  ]
+}
