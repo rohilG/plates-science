@@ -1,0 +1,62 @@
+name: Weekly Chain Nutrition DB Release
+
+on:
+  schedule:
+    # Runs autonomously every Sunday at 06:00 UTC in GitHub's cloud (no local machine required).
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout plates-science
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build and validate chains.sqlite + chains-manifest.json
+        run: |
+          mkdir -p dist
+          python3 chains/build_chains_db.py --out dist/chains.sqlite
+          python3 - <<'PY'
+          import hashlib, json, sqlite3, pathlib
+          db_path = pathlib.Path("dist/chains.sqlite")
+          data = db_path.read_bytes()
+          sha = hashlib.sha256(data).hexdigest()
+          con = sqlite3.connect(db_path)
+          meta = dict(con.execute("SELECT key, value FROM meta").fetchall())
+          chains = con.execute("SELECT count(*) FROM chains").fetchone()[0]
+          items = con.execute("SELECT count(*) FROM chain_items").fetchone()[0]
+          variants = con.execute("SELECT count(*) FROM chain_item_variants").fetchone()[0]
+          con.close()
+          manifest = {
+              "schema_version": meta["schema_version"],
+              "db_version": meta["db_version"],
+              "built_at": meta.get("built_at", ""),
+              "sha256": sha,
+              "size_bytes": len(data),
+              "chain_count": chains,
+              "item_count": items,
+              "variant_count": variants,
+              "url": "https://github.com/rohilG/plates-science/releases/download/chains-latest/chains.sqlite",
+          }
+          pathlib.Path("dist/chains-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          print(json.dumps(manifest, indent=2))
+          PY
+
+      - name: Publish chains-latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create chains-latest dist/chains.sqlite dist/chains-manifest.json \
+            --title "Chains Nutrition Database (Latest)" \
+            --notes "Autonomous weekly build of verified US & Canada chain nutrition tables (fiber-adjusted Atwater validated, zero telemetry)." \
+            --clobber || \
+          gh release upload chains-latest dist/chains.sqlite dist/chains-manifest.json --clobber
